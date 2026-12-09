@@ -122,6 +122,7 @@ function delay(dat){
             dh = Math.floor(total/3600);
             dm = Math.floor(total%3600/60);
             ds = total%60;
+            
             if(dh!=0){
                 delays.textContent="発車まで\u2007"+dh+" 時間 "+String(dm).padStart(2,"0")+" 分 "+String(ds).padStart(2,"0")+" 秒"
             }
@@ -152,14 +153,15 @@ function delay(dat){
             dh = Math.floor(total/3600);
             dm = Math.floor(total%3600/60);
             ds = total%60;
+            d15s = (Math.floor(ds/15))*15;
             if(dh!=0){
-                delays.textContent=dh+" 時間 "+String(dm).padStart(2,"0")+" 分 "+String(ds).padStart(2,"0")+" 秒延";
+                delays.textContent=dh+" 時間 "+String(dm).padStart(2,"0")+" 分 "+String(d15s).padStart(2,"0")+" 秒延";
             }
             else if(dm!=0){
-                delays.textContent=String(dm).padStart(2,"0")+" 分 "+String(ds).padStart(2,"0")+" 秒延";
+                delays.textContent=String(dm).padStart(2,"0")+" 分 "+String(d15s).padStart(2,"0")+" 秒延";
             }
             else if(ds!=0){
-                delays.textContent=String(ds).padStart(2,"0")+" 秒延";
+                delays.textContent=String(d15s).padStart(2,"0")+" 秒延";
             }
             else{
                 delays.textContent="定刻"
@@ -344,7 +346,7 @@ const stoporpass2 = document.querySelector(".次々駅詳細 .停通");
 const stoporpass3 = document.querySelector(".次々々駅詳細 .停通");
 let pass = true;
 function stoporpasses(type,nowsta){
-    if (type === "快速" && !(rapidstopsta.includes(nowsta))||type === "準急" && !(JUNstopsta.includes(nowsta))||type === "急行" && !(expressstopsta.includes(nowsta))||type === "快急" && !(Rapexpstopsta.includes(nowsta))||type === "特急" && !(Limexpstopsta.includes(nowsta))||nowsta == terminatesta){
+    if (type === "快速" && !(rapidstopsta.includes(nowsta))||type === "準急" && !(JUNstopsta.includes(nowsta))||type === "急行" && !(expressstopsta.includes(nowsta))||type === "快急" && !(Rapexpstopsta.includes(nowsta))||type === "特急" && !(Limexpstopsta.includes(nowsta))||nowsta != terminatesta){
         stoporpass.src = 'passsign.png';
         pass=true;
     }
